@@ -1,8 +1,90 @@
 doctype html
 html
   head
-    title Sample Website
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    title ★ CONGRATULATIONS ★ trentongunderson.com
+    link(rel='stylesheet' href='/css/style.css')
   body
-    h1 Welcome to trentongunderson.com
-    p This is a sample Pug file.
-    p Version: #{version}
+    marquee.banner(scrollamount='7')
+      | ★ ★ ★ WELCOME TO TRENTONGUNDERSON.COM ★ ★ ★ YOU FOUND IT ★ ★ ★ BEST VIEWED IN NETSCAPE NAVIGATOR ★ ★ ★
+    main.page
+      h1(aria-label='congratulations!')
+        span C
+        span O
+        span N
+        span G
+        span R
+        span A
+        span T
+        span U
+        span L
+        span A
+        span T
+        span I
+        span O
+        span N
+        span S
+        span !
+      p.found You found it.
+      p.yours This site and domain are for you.
+      p.call Call your uncle.
+      p.tune
+        button#tune(type='button' aria-pressed='false') ♪ Play Für Elise ♪
+      .rainbow-bar(aria-hidden='true')
+      figure.gif-frame
+        img(src='/images/fairy-dust.gif' width='420' height='420' alt='Salt Bae sprinkling a cloud of salt that looks like fairy dust')
+        figcaption ★ official domain blessing ★
+      .counter
+        | You are visitor number
+        span#hits 000001
+      section.guestbook
+        h2 Sign My Guestbook
+        p 0 entries. The pen is out of ink.
+        p Please call your uncle instead.
+      p.netscape
+        | Best viewed at 800×600 with Netscape Navigator 3.0.
+        br
+        | Page version #{version}
+    marquee.banner.banner-back(direction='right' scrollamount='6')
+      | CALL YOUR UNCLE ★ CALL YOUR UNCLE ★ CALL YOUR UNCLE ★ CALL YOUR UNCLE ★ CALL YOUR UNCLE ★
+    script.
+      (function () {
+        var key = 'trenton-hits';
+        var n = 1;
+        try {
+          n = parseInt(localStorage.getItem(key) || '0', 10) + 1;
+          if (!isFinite(n) || n < 1) n = 1;
+          localStorage.setItem(key, String(n));
+        } catch (e) {}
+        var hits = document.getElementById('hits');
+        if (hits) hits.textContent = String(n).padStart(6, '0');
+
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) {
+          document.querySelectorAll('marquee').forEach(function (el) {
+            el.setAttribute('scrollamount', '0');
+          });
+          return;
+        }
+
+        var colors = ['yellow', 'magenta', 'cyan', 'red', 'lime', 'white'];
+        var sizes = ['sm', 'md', 'lg'];
+        var last = 0;
+        document.addEventListener('pointermove', function (e) {
+          var now = Date.now();
+          if (now - last < 40) return;
+          last = now;
+          var star = document.createElement('span');
+          star.className = 'cursor-star is-' + colors[(Math.random() * colors.length) | 0] + ' is-' + sizes[(Math.random() * sizes.length) | 0];
+          star.textContent = Math.random() > 0.5 ? '★' : '✦';
+          star.style.left = e.clientX + 'px';
+          star.style.top = e.clientY + 'px';
+          document.body.appendChild(star);
+          requestAnimationFrame(function () {
+            star.classList.add('is-gone');
+          });
+          setTimeout(function () { star.remove(); }, 700);
+        });
+      })();
+    script(src='/js/fur-elise.js')

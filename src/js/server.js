@@ -1,17 +1,19 @@
 const express = require('express');
-const sassMiddleware = require('node-sass-middleware');
+const path = require('path');
+const sass = require('sass');
 const app = express();
 const port = process.env.PORT || 3004;
 
-app.use(
-  sassMiddleware({
-    src: __dirname + '/../sass',
-    dest: __dirname + '/../../built/css',
-    debug: true,
-    outputStyle: 'compressed',
-    prefix: '/css'
-  })
-);
+app.get('/css/style.css', (req, res) => {
+  try {
+    const result = sass.compile(path.join(__dirname, '../sass/style.scss'));
+    res.set('Cache-Control', 'no-store');
+    res.type('css').send(result.css);
+  } catch (error) {
+    console.error('Sass compile failed:', error);
+    res.status(500).type('css').send('body{font-family:sans-serif}');
+  }
+});
 
 app.use(express.static(__dirname + '/../../public'));
 app.use('/images', express.static(__dirname + '/../images'));
